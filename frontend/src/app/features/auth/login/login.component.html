@@ -1,0 +1,57 @@
+<div class="login-page">
+  <!-- Animated background blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="login-card">
+    <!-- Logo -->
+    <div class="card-logo">
+      <span class="logo-icon">⚡</span>
+      <h1 class="logo-text">FlowBoard</h1>
+    </div>
+    <p class="card-subtitle">Sign in to your workspace</p>
+
+    <!-- Form -->
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form">
+      <mat-form-field appearance="fill" class="form-field">
+        <mat-label>Email address</mat-label>
+        <mat-icon matPrefix>email</mat-icon>
+        <input matInput type="email" formControlName="email" placeholder="you@example.com" autocomplete="email" id="login-email" />
+        <mat-error *ngIf="form.get('email')?.hasError('required')">Email is required</mat-error>
+        <mat-error *ngIf="form.get('email')?.hasError('email')">Enter a valid email</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="form-field">
+        <mat-label>Password</mat-label>
+        <mat-icon matPrefix>lock</mat-icon>
+        <input matInput [type]="hidePassword() ? 'password' : 'text'" formControlName="password" autocomplete="current-password" id="login-password" />
+        <button mat-icon-button matSuffix type="button" (click)="togglePassword()">
+          <mat-icon>{{ hidePassword() ? 'visibility' : 'visibility_off' }}</mat-icon>
+        </button>
+        <mat-error *ngIf="form.get('password')?.hasError('required')">Password is required</mat-error>
+        <mat-error *ngIf="form.get('password')?.hasError('minlength')">Minimum 6 characters</mat-error>
+      </mat-form-field>
+
+      <button
+        mat-raised-button
+        type="submit"
+        class="submit-btn"
+        [disabled]="form.invalid || isLoading()"
+        id="login-submit"
+      >
+        <mat-spinner *ngIf="isLoading()" diameter="20"></mat-spinner>
+        <span *ngIf="!isLoading()">Sign In</span>
+      </button>
+    </form>
+
+    <!-- Quick fill helper -->
+    <div class="quick-login">
+      <span class="quick-label">Quick demo:</span>
+      <button type="button" class="quick-btn" (click)="fillAdminCredentials()" id="fill-admin">
+        <mat-icon>admin_panel_settings</mat-icon>
+        Fill Admin Credentials
+      </button>
+    </div>
+  </div>
+</div>

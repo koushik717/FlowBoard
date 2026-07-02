@@ -1,0 +1,39 @@
+<div class="team-page">
+  <div class="page-header">
+    <div>
+      <h2 class="page-title">Team</h2>
+      <p class="page-sub">{{ users().length }} member{{ users().length !== 1 ? 's' : '' }}</p>
+    </div>
+  </div>
+
+  <app-spinner *ngIf="isLoading()"></app-spinner>
+
+  <div class="empty-state" *ngIf="!isLoading() && users().length === 0">
+    <mat-icon>group_off</mat-icon>
+    <h3>No team members found</h3>
+    <p>Team members will appear here once added</p>
+  </div>
+
+  <div class="team-grid" *ngIf="!isLoading() && users().length > 0">
+    <div class="member-card card-hover" *ngFor="let user of users(); let i = index" [id]="'member-' + user.id">
+      <div class="member-avatar" [style.background]="getGradient(i)">
+        {{ getInitials(user.username) }}
+      </div>
+      <div class="member-info">
+        <h3 class="member-name">{{ user.username }}</h3>
+        <p class="member-email">
+          <mat-icon>email</mat-icon>
+          {{ user.email }}
+        </p>
+      </div>
+      <div class="member-role">
+        <span class="role-chip" [ngClass]="getRoleClass(user.role)">
+          {{ user.role }}
+        </span>
+      </div>
+      <div class="member-overlay">
+        <mat-icon>person</mat-icon>
+      </div>
+    </div>
+  </div>
+</div>

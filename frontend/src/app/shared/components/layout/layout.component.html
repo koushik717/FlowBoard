@@ -1,0 +1,67 @@
+<div class="app-shell" [class.sidebar-collapsed]="sidebarCollapsed()">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text" *ngIf="!sidebarCollapsed()">FlowBoard</span>
+      </div>
+      <button mat-icon-button class="collapse-btn" (click)="toggleSidebar()" matTooltip="Toggle sidebar">
+        <mat-icon>{{ sidebarCollapsed() ? 'menu_open' : 'menu' }}</mat-icon>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a
+        *ngFor="let item of navItems"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        class="nav-item"
+        [matTooltip]="sidebarCollapsed() ? item.label : ''"
+        matTooltipPosition="right"
+      >
+        <mat-icon class="nav-icon">{{ item.icon }}</mat-icon>
+        <span class="nav-label" *ngIf="!sidebarCollapsed()">{{ item.label }}</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info" *ngIf="!sidebarCollapsed()">
+        <div class="user-avatar">{{ getInitials() }}</div>
+        <div class="user-details">
+          <div class="user-name">{{ authService.currentUser()?.username }}</div>
+          <div class="user-role">{{ authService.currentUser()?.role }}</div>
+        </div>
+      </div>
+      <div class="user-avatar mini-avatar" *ngIf="sidebarCollapsed()">{{ getInitials() }}</div>
+      <button
+        mat-icon-button
+        class="logout-btn"
+        (click)="logout()"
+        [matTooltip]="'Sign Out'"
+        matTooltipPosition="right"
+      >
+        <mat-icon>logout</mat-icon>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <div class="main-wrapper">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <h1 class="page-title">FlowBoard</h1>
+      </div>
+      <div class="top-bar-right">
+        <div class="user-chip">
+          <div class="chip-avatar">{{ getInitials() }}</div>
+          <span>{{ authService.currentUser()?.username }}</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

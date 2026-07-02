@@ -1,0 +1,83 @@
+<div class="projects-page">
+  <div class="page-header">
+    <div>
+      <h2 class="page-title">Projects</h2>
+      <p class="page-sub">{{ filtered().length }} project{{ filtered().length !== 1 ? 's' : '' }}</p>
+    </div>
+    <button mat-raised-button class="new-btn" (click)="openCreateDialog()" id="new-project-btn">
+      <mat-icon>add</mat-icon>
+      New Project
+    </button>
+  </div>
+
+  <!-- Search -->
+  <div class="search-bar">
+    <mat-icon class="search-icon">search</mat-icon>
+    <input
+      class="search-input"
+      [formControl]="searchControl"
+      placeholder="Search projects..."
+      id="project-search"
+    />
+  </div>
+
+  <app-spinner *ngIf="isLoading()"></app-spinner>
+
+  <!-- Empty state -->
+  <div class="empty-state" *ngIf="!isLoading() && filtered().length === 0">
+    <mat-icon>folder_open</mat-icon>
+    <h3>No projects found</h3>
+    <p>Create your first project to get started</p>
+    <button mat-raised-button class="new-btn" (click)="openCreateDialog()">
+      <mat-icon>add</mat-icon>
+      Create Project
+    </button>
+  </div>
+
+  <!-- Projects Grid -->
+  <div class="projects-grid" *ngIf="!isLoading() && filtered().length > 0">
+    <div class="project-card card-hover" *ngFor="let project of filtered()">
+      <div class="card-top">
+        <div class="card-title-row">
+          <h3 class="project-name">{{ project.name }}</h3>
+          <div class="card-actions">
+            <button mat-icon-button (click)="openEditDialog(project)" class="edit-btn" [id]="'edit-' + project.id">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button (click)="confirmDelete(project)" class="delete-btn" [id]="'delete-' + project.id">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </div>
+        <p class="project-desc">{{ project.description }}</p>
+      </div>
+
+      <div class="card-badges">
+        <app-priority-badge [priority]="project.priority"></app-priority-badge>
+        <span class="badge" [ngClass]="getStatusClass(project.status)">
+          {{ getStatusLabel(project.status) }}
+        </span>
+      </div>
+
+      <div class="card-meta">
+        <div class="meta-item">
+          <mat-icon>group</mat-icon>
+          <span>{{ project.memberCount }} members</span>
+        </div>
+        <div class="meta-item">
+          <mat-icon>task_alt</mat-icon>
+          <span>{{ project.taskCount }} tasks</span>
+        </div>
+        <div class="meta-item">
+          <mat-icon>schedule</mat-icon>
+          <span>{{ project.dueDate | date:'MMM d' }}</span>
+        </div>
+      </div>
+
+      <div class="card-owner">
+        <div class="owner-avatar">{{ project.ownerName.slice(0, 2).toUpperCase() }}</div>
+        <span class="owner-name">{{ project.ownerName }}</span>
+      </div>
+    </div>
+  </div>
+</div>

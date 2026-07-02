@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:flowboarddb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    database-platform: org.hibernate.dialect.H2Dialect
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+app:
+  jwt:
+    secret: dGhpcyBpcyBhIHZlcnkgbG9uZyBzZWNyZXQga2V5IGZvciBmbG93Ym9hcmQgand0IHRva2VuIHNpZ25pbmcgd2l0aCBIUzUxMg==
+    expiration: 86400000
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.flowboard: DEBUG
+    org.springframework.security: WARN

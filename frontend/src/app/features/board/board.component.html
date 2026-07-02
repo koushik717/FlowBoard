@@ -1,0 +1,58 @@
+<div class="board-page">
+  <div class="page-header">
+    <div>
+      <h2 class="page-title">Kanban Board</h2>
+      <p class="page-sub">Drag tasks between columns to update status</p>
+    </div>
+    <button mat-raised-button class="new-btn" (click)="openAddTaskDialog()" id="add-task-btn">
+      <mat-icon>add</mat-icon>
+      Add Task
+    </button>
+  </div>
+
+  <app-spinner *ngIf="isLoading()"></app-spinner>
+
+  <div class="board" cdkDropListGroup *ngIf="!isLoading()">
+    <div
+      class="column"
+      *ngFor="let col of columns()"
+    >
+      <!-- Column Header -->
+      <div class="column-header" [style.background]="col.gradient">
+        <div class="col-header-inner">
+          <mat-icon class="col-icon">{{ col.icon }}</mat-icon>
+          <span class="col-label">{{ col.label }}</span>
+          <span class="col-count">{{ col.tasks.length }}</span>
+        </div>
+      </div>
+
+      <!-- Drop List -->
+      <div
+        class="column-body"
+        cdkDropList
+        [id]="col.id"
+        [cdkDropListData]="col.tasks"
+        [cdkDropListConnectedTo]="columnIds"
+        (cdkDropListDropped)="onDrop($event, col)"
+      >
+        <div
+          *ngFor="let task of col.tasks"
+          cdkDrag
+          [cdkDragData]="task"
+          class="drag-item"
+        >
+          <app-task-card
+            [task]="task"
+            (onDelete)="confirmDeleteTask($event)"
+          ></app-task-card>
+          <div class="drag-placeholder" *cdkDragPlaceholder></div>
+        </div>
+
+        <div class="empty-col" *ngIf="col.tasks.length === 0">
+          <mat-icon>inbox</mat-icon>
+          <span>Drop tasks here</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
